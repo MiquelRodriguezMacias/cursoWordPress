@@ -5,88 +5,219 @@ Description: Tema de WordPress creado desde cero.
 Version: 1.0
 Text Domain: mitema
 */
+
+:root {
+    --primario: #5cd9e0;
+    --secundario: #13676e;
+    --acento: #2563eb;
+    --fondo: #f1f5f9;
+    --blanco: #ffffff;
+    --texto: #222222;
+}
+
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    background-color: #f4f4f4;
-    color: #333;
-}
-
-header {
-    background-color: #222;
-    color: white;
-    padding: 20px;
-}
-
-header a {
-    color: white;
-    text-decoration: none;
-}
-
-main {
-    padding: 20px;
-}
-
-article {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-footer {
-    background-color: #222;
-    color: white;
-    text-align: center;
-    padding: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    background: var(--fondo);
+    color: var(--texto);
 }
 
 img {
     max-width: 100%;
     height: auto;
-}body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    background-color: #f4f4f4;
-    color: #333;
 }
 
-header {
-    background-color: #222;
-    color: white;
-    padding: 20px;
-}
-
-header a {
-    color: white;
+a {
+    color: var(--acento);
     text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+.pagina {
+    display: grid;
+    min-height: 100vh;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+        "cabecera"
+        "menu"
+        "contenido"
+        "lateral"
+        "pie";
+
+    grid-template-rows: auto auto 1fr auto auto;
+}
+
+.cabecera {
+    grid-area: cabecera;
+    background: var(--primario);
+    color: var(--blanco);
+    padding: 3rem;
+    text-align: center;
+}
+
+.cabecera h1 {
+    margin: 0;
+}
+
+.cabecera a {
+    color: var(--blanco);
+}
+
+.menu-principal {
+    grid-area: menu;
+    background: var(--secundario);
+    padding: 1.5rem;
+}
+
+.menu-principal ul,
+.menu-pie ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.menu-principal a,
+.menu-pie a {
+    color: var(--blanco);
 }
 
 main {
-    padding: 20px;
+    grid-area: contenido;
+    min-width: 0;
+    padding: 2rem;
+    overflow-wrap: anywhere;
 }
 
 article {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 20px;
+    background: var(--blanco);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 2px 6px #00000015;
 }
 
-footer {
-    background-color: #222;
-    color: white;
-    text-align: center;
-    padding: 20px;
+article h2 {
+    margin-top: 0;
 }
 
-img {
+article img {
+    border-radius: 0.5rem;
+}
+
+article pre {
+    overflow-x: auto;
+}
+
+article table {
+    display: block;
     max-width: 100%;
-    height: auto;
+    overflow-x: auto;
 }
 
 .destacada {
-    background-color: #f1c40f;
+    background: #f1710f;
     color: #222;
-    padding: 8px 12px;
+    padding: 0.8rem 1.2rem;
     font-weight: bold;
     display: inline-block;
+    border-radius: 0.4rem;
+}
+
+.barra-lateral {
+    grid-area: lateral;
+    min-width: 0;
+    padding: 2rem;
+}
+
+.widget {
+    background: var(--blanco);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 0.8rem;
+}
+
+.widget h2 {
+    margin-top: 0;
+}
+
+.widget input {
+    max-width: 100%;
+}
+
+.widget ul {
+    padding-left: 2rem;
+}
+
+.pagination {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.page-numbers {
+    display: inline-block;
+    padding: 0.8rem 1.2rem;
+    margin: 0.3rem;
+    background: var(--blanco);
+    border-radius: 0.4rem;
+}
+
+.page-numbers.current {
+    background: var(--acento);
+    color: var(--blanco);
+}
+
+.pie {
+    grid-area: pie;
+    background: var(--primario);
+    color: var(--blanco);
+    padding: 2rem;
+    text-align: center;
+}
+
+.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (min-width: 768px) {
+
+    .pagina {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+
+        grid-template-areas:
+            "cabecera cabecera"
+            "menu menu"
+            "contenido lateral"
+            "pie pie";
+
+        grid-template-rows: auto auto 1fr auto;
+    }
 }

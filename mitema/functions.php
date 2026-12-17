@@ -17,8 +17,9 @@ function mitema_setup() {
     ));
 
     register_nav_menus(array(
-        'principal' => 'Menú principal'
-    ));
+    'principal' => 'Menú principal',
+    'pie' => 'Menú del pie'
+));
 }
 
 add_action('after_setup_theme', 'mitema_setup');
