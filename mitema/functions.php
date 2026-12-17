@@ -3,8 +3,8 @@
 function mitema_setup() {
 
     add_theme_support('title-tag');
-
     add_theme_support('post-thumbnails');
+    add_theme_support('custom-logo');
 
     add_theme_support('html5', array(
         'search-form',
@@ -16,7 +16,9 @@ function mitema_setup() {
         'script'
     ));
 
-    add_theme_support('custom-logo');
+    register_nav_menus(array(
+        'principal' => 'Menú principal'
+    ));
 }
 
 add_action('after_setup_theme', 'mitema_setup');
@@ -28,7 +30,7 @@ function mitema_scripts() {
         'mitema-style',
         get_stylesheet_uri(),
         array(),
-        '1.0'
+        filemtime(get_stylesheet_directory() . '/style.css')
     );
 
     wp_enqueue_script(
@@ -41,3 +43,19 @@ function mitema_scripts() {
 }
 
 add_action('wp_enqueue_scripts', 'mitema_scripts');
+
+
+function mitema_widgets() {
+
+    register_sidebar(array(
+        'name' => 'Barra lateral',
+        'id' => 'sidebar-1',
+        'description' => 'Widgets de la barra lateral',
+        'before_widget' => '<section id="%1$s" class="widget %2$s">',
+        'after_widget' => '</section>',
+        'before_title' => '<h2>',
+        'after_title' => '</h2>'
+    ));
+}
+
+add_action('widgets_init', 'mitema_widgets');

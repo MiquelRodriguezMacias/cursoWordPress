@@ -18,3 +18,14 @@
 
     <p><?php bloginfo('description'); ?></p>
 </header>
+<nav class="menu-principal">
+
+    <?php
+    wp_nav_menu(array(
+        'theme_location' => 'principal',
+        'container' => false,
+        'fallback_cb' => false
+    ));
+    ?>
+
+</nav>
