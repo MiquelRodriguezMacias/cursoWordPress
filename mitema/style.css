@@ -221,3 +221,16 @@ article table {
         grid-template-rows: auto auto 1fr auto;
     }
 }
+
+@media (min-width: 1100px) {
+
+    .pagina {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+
+        grid-template-areas:
+            "cabecera cabecera"
+            "menu menu"
+            "lateral contenido"
+            "pie pie";
+    }
+}
