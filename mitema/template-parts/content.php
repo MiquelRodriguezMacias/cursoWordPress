@@ -7,7 +7,11 @@
         </a>
 
     <?php endif; ?>
+<?php if (is_sticky()) : ?>
 
+    <p class="destacada">Destacada</p>
+
+<?php endif; ?>
     <h2>
         <a href="<?php the_permalink(); ?>">
             <?php the_title(); ?>

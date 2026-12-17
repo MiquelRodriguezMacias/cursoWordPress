@@ -82,3 +82,11 @@ img {
     max-width: 100%;
     height: auto;
 }
+
+.destacada {
+    background-color: #f1c40f;
+    color: #222;
+    padding: 8px 12px;
+    font-weight: bold;
+    display: inline-block;
+}
