@@ -30,6 +30,14 @@ function mitema_scripts() {
         array(),
         '1.0'
     );
+
+    wp_enqueue_script(
+        'mitema-main',
+        get_template_directory_uri() . '/js/main.js',
+        array(),
+        '1.0',
+        true
+    );
 }
 
 add_action('wp_enqueue_scripts', 'mitema_scripts');
